@@ -22,7 +22,7 @@ results/esp32/build/fog_prediction.bin   firmware image
 | `firmware/` | The firmware, a project of Espressif's Internet of Things Development Framework (ESP-IDF) |
 | `requirements.txt` | The Python packages of notebook 4 |
 
-Adapted from the ESP32 demo of Wenyi Liu's final-year project.
+The firmware and the conversion were developed mainly by Wenyi Liu and Ethan Chan.
 
 ## 1. Convert the model
 

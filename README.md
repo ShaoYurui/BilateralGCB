@@ -1,6 +1,6 @@
 # Predicting Freezing of Gait Using Temporal Dependencies in Bilateral Gait Cycles
 
-Code for the paper *Predicting Freezing of Gait Using Temporal Dependencies in Bilateral Gait Cycles* (Y. Shao et al.), which extends our International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC) 2026 paper *Learning Temporal Dependencies of Gait Cycles for Freezing of Gait Prediction*.
+Code for the paper *Predicting Freezing of Gait Using Temporal Dependencies in Bilateral Gait Cycles* (Y. Shao et al.).
 
 Freezing of Gait (FoG) is a common and debilitating symptom of Parkinson's disease (PD) that significantly increases the risk of falls. With gait-cycle-based (GCB) segmentation, each gait cycle is segmented from the inertial measurement unit (IMU) data from the left ankle (unilateral) or both ankles (bilateral) before using neural networks to capture the temporal dependencies across gait cycles. Patient-specific prediction models with convolutional and recurrent layers are trained on training episodes and evaluated on held-out episodes.
 
@@ -39,13 +39,10 @@ The proposed system with the bilateral model was deployed on an ESP32-S3-DevKitC
 
 Training uses fixed seeds, but the exact numbers can still differ slightly with the hardware and the PyTorch version.
 
-## Citation
+## Acknowledgements
 
-If you use this code, please cite the EMBC paper:
+The ESP32-S3 deployment code (`esp32/` and `4_esp32_deployment.ipynb`) was developed mainly by Wenyi Liu and Ethan Chan.
 
-```
-Y. Shao et al., "Learning Temporal Dependencies of Gait Cycles for Freezing of Gait Prediction,"
-in Proc. IEEE Eng. Med. Biol. Soc. Conf. (EMBC), 2026.
-```
+## Dataset
 
-The dataset: W. Zhang et al., "Multimodal data for the detection of freezing of gait in Parkinson's disease," *Scientific Data*, vol. 9, art. 606, 2022, https://doi.org/10.1038/s41597-022-01713-8.
+W. Zhang et al., "Multimodal data for the detection of freezing of gait in Parkinson's disease," *Scientific Data*, vol. 9, art. 606, 2022, https://doi.org/10.1038/s41597-022-01713-8.
