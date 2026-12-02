@@ -1,0 +1,5 @@
+# 4_esp32_deployment.ipynb, in its own environment (see esp32/README.md): the packages of the model notebooks
+# plus TensorFlow for the conversion to TensorFlow Lite.
+-r ../requirements.txt
+tensorflow==2.21.0
+ipykernel

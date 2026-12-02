@@ -1,0 +1,17 @@
+# dataset (download it, see dataset/README.md)
+dataset/Filtered Data/
+dataset/Dataset_BJ/
+# outputs of the model notebooks
+results/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# ESP-IDF build of esp32/firmware (components downloaded at the first build, local configuration)
+esp32/firmware/managed_components/
+esp32/firmware/dependencies.lock
+esp32/firmware/sdkconfig
+esp32/firmware/sdkconfig.old
+esp32/firmware/build/
+# editor settings
+.vscode/
