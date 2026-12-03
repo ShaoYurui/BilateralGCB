@@ -1,17 +1,19 @@
-# dataset (download it, see dataset/README.md)
-dataset/Filtered Data/
-dataset/Dataset_BJ/
+# dataset (download it, see Dataset/README.md)
+Dataset/Filtered Data/
+Dataset/Dataset_BJ/
 # outputs of the model notebooks
-results/
+Results/
+# CMake build folder that VS Code may create
+build/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
-# ESP-IDF build of esp32/firmware (components downloaded at the first build, local configuration)
-esp32/firmware/managed_components/
-esp32/firmware/dependencies.lock
-esp32/firmware/sdkconfig
-esp32/firmware/sdkconfig.old
-esp32/firmware/build/
+# ESP-IDF build of ESP32/firmware (components downloaded at the first build, local configuration)
+ESP32/firmware/managed_components/
+ESP32/firmware/dependencies.lock
+ESP32/firmware/sdkconfig
+ESP32/firmware/sdkconfig.old
+ESP32/firmware/build/
 # editor settings
 .vscode/

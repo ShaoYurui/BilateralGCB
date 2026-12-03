@@ -3,16 +3,16 @@
 The final bilateral model with the Liquid Neural Network (LNN) is deployed on an ESP32-S3-DevKitC-1 board. The model trained in PyTorch is converted to Keras and then to TensorFlow Lite (TFLite), compiled into the firmware, and executed with TensorFlow Lite Micro (TFLM). TFLM offers limited support for recurrent loops, so the model is unrolled over the K segments. For testing, recorded patient inertial measurement unit (IMU) data are streamed from a desktop to the board over Universal Serial Bus (USB), with the board performing gait-cycle-based (GCB) segmentation as well as inference.
 
 ```text
-results/models/bilateral_010.pt          PyTorch model, saved by 3_bilateral_model.ipynb
+Results/models/bilateral_010.pt          PyTorch model, saved by 3_bilateral_model.ipynb
    |  convert.py
    v
-results/esp32/010/model.tflite           TFLite model binary (43,028 bytes)
+Results/esp32/010/model.tflite           TFLite model binary (43,028 bytes)
    |  package.py
    v
-results/esp32/010/model_data.cc          C byte array
+Results/esp32/010/model_data.cc          C byte array
    |  ESP-IDF build
    v
-results/esp32/build/fog_prediction.bin   firmware image
+Results/esp32/build/fog_prediction.bin   firmware image
 ```
 
 | | |
@@ -37,14 +37,14 @@ conda activate bilateralgcb-esp
 ```
 
 ```bash
-pip install -r esp32/requirements.txt
+pip install -r ESP32/requirements.txt
 ```
 
 ```bash
 python -m ipykernel install --user --name bilateralgcb-esp
 ```
 
-Run `3_bilateral_model.ipynb` first, then `4_esp32_deployment.ipynb` with the `bilateralgcb-esp` kernel. Its `PATIENT` (009, 010 or 011) chooses the patient-specific model, and the C sources are written to `results/esp32/<patient>/`.
+Run `3_bilateral_model.ipynb` first, then `4_esp32_deployment.ipynb` with the `bilateralgcb-esp` kernel. Its `PATIENT` (009, 010 or 011) chooses the patient-specific model, and the C sources are written to `Results/esp32/<patient>/`.
 
 ## 2. Build and flash the firmware
 
@@ -55,11 +55,11 @@ Connect an ESP32-S3-DevKitC-1 N8R8 board through its port marked USB, and instal
 ```
 
 ```bash
-idf.py -C esp32/firmware -B results/esp32/build -DMODEL_DATA_DIR=$PWD/results/esp32/010 build
+idf.py -C ESP32/firmware -B Results/esp32/build -DMODEL_DATA_DIR=$PWD/Results/esp32/010 build
 ```
 
 ```bash
-idf.py -C esp32/firmware -B results/esp32/build -p PORT flash
+idf.py -C ESP32/firmware -B Results/esp32/build -p PORT flash
 ```
 
 `MODEL_DATA_DIR` is the absolute path of the folder written by notebook 4, and `PORT` is the board's serial port (for example `/dev/cu.usbmodem1101` on macOS, `/dev/ttyACM0` on Linux or `COM4` on Windows).

@@ -8,14 +8,14 @@ Freezing of Gait (FoG) is a common and debilitating symptom of Parkinson's disea
 
 | | |
 |---|---|
-| `dataset/` | How to download and prepare the BHXC dataset |
+| `Dataset/` | How to download and prepare the BHXC dataset |
 | `1_GCB_segmentation.ipynb` | GCB segmentation: gait-cycle onsets, GCB segments and the bilateral input sequence |
 | `2_unilateral_model.ipynb` | Final unilateral model (Experiment 2), CNN+RNN (4, 4), K = 2: a convolutional neural network (CNN) encoder and two Recurrent Neural Network (RNN) layers with 4 hidden units each, on K = 2 segments from the left ankle |
 | `3_bilateral_model.ipynb` | Final bilateral model (Experiment 3), CNN+LNN (8), K = 4: the CNN encoder and a Liquid Neural Network (LNN) with 8 hidden units, on K = 4 segments of both ankles in alternating order |
 | `4_esp32_deployment.ipynb` | Converts the bilateral model to Keras and then to TensorFlow Lite (TFLite), and writes it as a C byte array for the firmware |
 | `Utils/` | Dataset loading, episode selection, labeling and GCB segmentation |
 | `NN/` | Models, input sequences, training and evaluation |
-| `esp32/` | Conversion code and firmware for the ESP32-S3-DevKitC-1 board |
+| `ESP32/` | Conversion code and firmware for the ESP32-S3-DevKitC-1 board |
 
 Only long-horizon episodes are considered, which consist of at least 10 s of non-FoG preceding the FoG. For each patient, 20% of the FoG episodes are randomly held out for testing, and the model is trained on the remaining episodes. The experiment is repeated with 10 different random seeds.
 
@@ -33,15 +33,15 @@ The proposed system with the bilateral model was deployed on an ESP32-S3-DevKitC
 ## Getting started
 
 1. Install the packages (Python 3.10–3.12): `pip install -r requirements.txt`
-2. Download and prepare the dataset: see `dataset/README.md`.
+2. Download and prepare the dataset: see `Dataset/README.md`.
 3. Run the notebooks in order, from the repository folder.
-4. For the ESP32-S3 deployment, see `esp32/README.md`.
+4. For the ESP32-S3 deployment, see `ESP32/README.md`.
 
 Training uses fixed seeds, but the exact numbers can still differ slightly with the hardware and the PyTorch version.
 
 ## Acknowledgements
 
-The ESP32-S3 deployment code (`esp32/` and `4_esp32_deployment.ipynb`) was developed mainly by Wenyi Liu and Ethan Chan.
+The ESP32-S3 deployment code (`ESP32/` and `4_esp32_deployment.ipynb`) was developed mainly by Wenyi Liu and Ethan Chan.
 
 ## Dataset
 

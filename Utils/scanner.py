@@ -42,7 +42,7 @@ def trim_recording(df, trim_start_sec, trim_end_sec, time_col='time', label_col=
             df = df[~tail]
     return df.reset_index(drop=True)
 
-def get_bj_database(f_col=None, trim_start_sec=0, trim_end_sec=0, data_dir="dataset/Dataset_BJ/"):
+def get_bj_database(f_col=None, trim_start_sec=0, trim_end_sec=0, data_dir="Dataset/Dataset_BJ/"):
     all_cols = ['time',
                 'acc_x', 'acc_y', 'acc_z',
                 'gyro_x', 'gyro_y', 'gyro_z',
@@ -67,7 +67,7 @@ def get_database(dir_str, all_cols, feature_cols, label_col, exclude_patients, s
     if not dir_path.is_dir() or not any(p.is_dir() for p in dir_path.iterdir()):
         raise FileNotFoundError(
             f"Dataset not found at '{dir_path}'. Download the BHXC dataset and run "
-            "dataset/prepare_dataset.ipynb first: see dataset/README.md for the steps.")
+            "Dataset/prepare_dataset.ipynb first: see Dataset/README.md for the steps.")
 
     # Layout: {root}/{patient_name}/{patient_name}_trial_{idx}/{patient_name}_trial_{idx}_{left,right}.csv
     patient_folder_paths = [p for p in dir_path.iterdir() if p.is_dir()]

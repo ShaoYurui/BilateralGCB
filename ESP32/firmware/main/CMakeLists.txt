@@ -1,5 +1,5 @@
 # Preprocessing, GCB segmentation, USB transport and the model adapter; the model itself
-# (model_data.cc and its headers) is generated per patient by esp32/package.py.
+# (model_data.cc and its headers) is generated per patient by ESP32/package.py.
 if(CMAKE_BUILD_EARLY_EXPANSION)
     idf_component_register(REQUIRES esp_timer esp-tflite-micro esp-dsp
         esp_driver_usb_serial_jtag esp_psram perfmon)
@@ -7,7 +7,7 @@ if(CMAKE_BUILD_EARLY_EXPANSION)
 endif()
 
 if(NOT DEFINED MODEL_DATA_DIR)
-    message(FATAL_ERROR "Pass -DMODEL_DATA_DIR=<folder written by esp32/package.py>; see esp32/README.md")
+    message(FATAL_ERROR "Pass -DMODEL_DATA_DIR=<folder written by ESP32/package.py>; see ESP32/README.md")
 endif()
 
 idf_component_register(

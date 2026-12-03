@@ -7,7 +7,7 @@ The BHXC dataset is a publicly available multi-modal freezing of gait (FoG) data
 Download the filtered data of the dataset from Mendeley Data [2] and copy its `Filtered Data` folder here:
 
 ```
-dataset/Filtered Data/<patient>/task_<i>.txt
+Dataset/Filtered Data/<patient>/task_<i>.txt
 ```
 
 Each `task_<i>.txt` is one recording at 500 Hz. Columns 32–37 are the left ankle's inertial measurement unit (IMU) channels (acc x/y/z, gyro x/y/z), columns 39–44 the right ankle's, and column 60 the FoG label.
@@ -17,7 +17,7 @@ Each `task_<i>.txt` is one recording at 500 Hz. Columns 32–37 are the left ank
 Run `prepare_dataset.ipynb`. All recordings are resampled at 50 Hz, and the IMU channels and FoG label of each worn ankle sensor are written to one comma-separated values (CSV) file, which the other notebooks read:
 
 ```
-dataset/Dataset_BJ/<patient>/<patient>_trial_<i>/<patient>_trial_<i>_<left|right>.csv
+Dataset/Dataset_BJ/<patient>/<patient>_trial_<i>/<patient>_trial_<i>_<left|right>.csv
 ```
 
 with the columns `time, acc_x, acc_y, acc_z, gyro_x, gyro_y, gyro_z, label`.
